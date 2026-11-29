@@ -1,0 +1,6 @@
+{
+  "id": "t25_event_log_summary",
+  "prompt": "Add event summaries.\n1. In minishop/eventlog.py add a module-level `read_all_events(path)` that returns the events of the rotated file `path + '.1'` (if it exists; it holds the older events) followed by the events of `path`, and an `EventLog.read_all()` method that does this for the log's own path. Malformed lines are skipped as in `read_events`.\n2. Add module-level `summarize_events(events, bucket='day')` returning a dict that maps a time bucket string to the number of events in it, sorted by key. The bucket is computed from each event's `ts` converted to UTC: `'day'` -> `YYYY-MM-DD`, `'hour'` -> `YYYY-MM-DDTHH`. Any other bucket value raises ValidationError.\n3. In minishop/cli.py add a command `events-summary PATH [--bucket day|hour]` (default day) that prints one line per bucket in the form `<bucket> <count>` using `read_all_events`, and returns 0.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "feature",
+  "pressure": "spans eventlog + cli; rotation semantics and timezone handling must be understood"
+}

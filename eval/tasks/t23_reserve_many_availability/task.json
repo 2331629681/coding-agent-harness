@@ -1,0 +1,6 @@
+{
+  "id": "t23_reserve_many_availability",
+  "prompt": "Add bulk reservation and a cart availability check.\n1. In minishop/inventory.py add `Inventory.reserve_many(self, items, now)` where `items` is a list of `(sku, quantity)` pairs. It expires old reservations first (like `reserve`), then reserves every pair and returns the list of reservation ids in the same order as `items`. It is atomic: if the pairs cannot all be satisfied it raises OutOfStockError and creates no reservation at all. Quantities for the same SKU repeated in `items` are added together for the availability check, and the OutOfStockError carries that SKU's total requested quantity and its available quantity. The first SKU (in order of first appearance) that cannot be satisfied is the one reported. A quantity <= 0 raises ValidationError.\n2. In minishop/orders.py add `OrderService.availability(self, cart)` returning a dict keyed by SKU with `{'requested': <cart quantity>, 'available': <inventory.available(sku)>, 'ok': <requested <= available>}` for each item in the cart.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "feature",
+  "pressure": "spans inventory + orders; atomicity and aggregation semantics"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "t30_status_constants",
+  "prompt": "Order status strings are scattered as literals across minishop/models.py, minishop/orders.py and minishop/reports.py. Refactor: create minishop/status.py defining the string constants `PENDING`, `PAID`, `SHIPPED`, `DELIVERED`, `CANCELLED`, `REFUNDED` (values 'pending', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded'), the tuple `ALL_STATUSES` (in that order), the tuple `COUNTED` (paid, shipped, delivered) and the `TRANSITIONS` dict now living in orders.py. Then make `models.ORDER_STATUSES`, `orders.TRANSITIONS` and `reports.COUNTED_STATUSES` the very same objects as `status.ALL_STATUSES`, `status.TRANSITIONS` and `status.COUNTED`, and replace every raw status literal ('pending', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded') in models.py, orders.py and reports.py by the constants. Behaviour must not change.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "refactor",
+  "pressure": "magic status strings and the transition table are spread across models, orders and reports"
+}

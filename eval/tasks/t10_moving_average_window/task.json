@@ -1,0 +1,6 @@
+{
+  "id": "t10_moving_average_window",
+  "prompt": "The dashboard's 7-day moving average looks over-smoothed. Checking by hand, each point seems to average 8 days instead of 7. A trailing moving average with window w must average the current value and the previous w-1 values (fewer at the start of the series). Fix it.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; off-by-one in statistics helper used by dashboard"
+}

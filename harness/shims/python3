@@ -1,0 +1,3 @@
+#!/bin/sh
+# Windows 上 python3 默认是 Microsoft Store 的别名：一调用就弹出 Store、返回 49。沙箱里转给真正的 python。
+exec python "$@"

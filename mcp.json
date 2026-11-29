@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fs": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2026.1.14", "${workspace}"],
+      "allow": ["read_text_file", "list_directory", "directory_tree", "search_files", "get_file_info"]
+    }
+  }
+}

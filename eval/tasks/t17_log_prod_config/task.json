@@ -1,0 +1,6 @@
+{
+  "id": "t17_log_prod_config",
+  "prompt": "Production keeps failing to start (or starting with the wrong settings) when using config/prod.ini. The supervisor log logs/startup.log (thousands of lines, mostly noise from other components) has the details. Fix config/prod.ini so that it loads cleanly through load_config and every intended setting actually takes effect. Do not change any Python code and do not delete settings; fix their syntax or placement.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "diagnosis",
+  "pressure": "4200-line supervisor startup log (~420KB); four distinct config problems appear only in scattered lines"
+}

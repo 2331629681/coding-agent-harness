@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+runs/tmp/
+
+# 难题集由 eval/tools/build_hard.py 确定性生成（23MB），不入库
+eval/tasks_hard/

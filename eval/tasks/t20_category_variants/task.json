@@ -1,0 +1,6 @@
+{
+  "id": "t20_category_variants",
+  "prompt": "Finance says the revenue-by-category report built from data/orders_q1.csv lists the same category several times under slightly different spellings (for example 'Books' and 'books'). Inspect the data to see what kinds of variants exist and fix the CSV importers so that categories are normalised: surrounding whitespace removed and lower-cased, in both the orders importer and the products importer. A missing or blank category stays 'general'.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "diagnosis",
+  "pressure": "~330KB orders export; category spelling variants are scattered through thousands of rows"
+}

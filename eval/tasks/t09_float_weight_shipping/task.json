@@ -1,0 +1,6 @@
+{
+  "id": "t09_float_weight_shipping",
+  "prompt": "A customer with 30 different pen-cap items in the cart, each weighing exactly 0.1 kg (3 kg total), is quoted shipping for 4 kg instead of 3 kg. Shipping is billed per started kilogram, so exactly 3 kg must be billed as 3 kg. Find the cause and fix it. (Example: region CA, 3 kg, subtotal below the free-shipping threshold, standard method, no handling fee -> base 4.00 + 2 x 0.80 = 5.60.)\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; float accumulation across cart and shipping modules"
+}

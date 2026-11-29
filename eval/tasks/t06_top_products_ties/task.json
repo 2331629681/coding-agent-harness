@@ -1,0 +1,6 @@
+{
+  "id": "t06_top_products_ties",
+  "prompt": "Two exports of the same sales data produced the 'top products' table with tied products in different orders (it depends on the order the orders were loaded). The ranking must be deterministic: highest value first, and when values are tied, SKUs in ascending alphabetical order. This applies to ranking by revenue and by units, and to the generic ranking helper used by the reports.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; sort stability / tie-breaking in report helpers"
+}

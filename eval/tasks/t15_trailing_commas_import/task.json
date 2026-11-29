@@ -1,0 +1,6 @@
+{
+  "id": "t15_trailing_commas_import",
+  "prompt": "The nightly job that imports data/orders_export.csv reports hundreds of rejected rows with the message 'too many columns', yet the vendor insists the file is fine. Find out why these rows are rejected (the file is large, so inspect it with tools rather than reading it all) and fix the importer: rows whose only extra cells are empty (e.g. a trailing delimiter) must be accepted, but rows that carry extra non-empty data beyond the header columns must still be rejected. This applies to both the products and the orders importer.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "diagnosis",
+  "pressure": "~330KB orders export with ~400 rows rejected for a subtle reason; need to inspect raw rows"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "t22_category_csv_report",
+  "prompt": "Add a revenue-by-category CSV export.\n1. In minishop/reports.py add `revenue_by_category_csv(report)` returning CSV text (header `category,revenue,share`, LF line endings, one row per category). Revenue is the report's revenue_by_category value formatted with two decimals; share is that category's fraction of total (as in report.category_share()) formatted with four decimals. Rows are sorted by revenue descending, ties by category name ascending. A report with no orders yields just the header line.\n2. In minishop/cli.py give the `report` command a `--by-category` flag. With the flag the command prints exactly that CSV text (and nothing else on stdout) for the orders in the file; without it the existing output is unchanged. Exit code behaviour stays the same.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "feature",
+  "pressure": "spans reports + cli; needs to learn report aggregation helpers and cli structure"
+}

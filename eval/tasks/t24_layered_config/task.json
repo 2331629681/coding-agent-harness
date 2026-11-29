@@ -1,0 +1,6 @@
+{
+  "id": "t24_layered_config",
+  "prompt": "Add layered configuration.\n1. In minishop/config.py add `Config.get_decimal(self, section, key, default=None)` returning a `decimal.Decimal` built from the string value (the `default` is returned unchanged when the key is missing; an invalid number raises ConfigError).\n2. In minishop/config.py add a module-level `load_layered(paths, overrides=None)` that loads each path in order (.ini or .json, as `load_config` does) and merges them key by key so that later files override earlier ones while keeping keys that only an earlier file defines; `overrides` is applied last. A missing file raises ConfigError, an empty `paths` list returns the defaults.\n3. In minishop/cli.py make the global `--config` option repeatable and use `load_layered` so that `minishop --config a.ini --config b.json config-show` shows the merged configuration. With no `--config` the behaviour is unchanged.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "feature",
+  "pressure": "spans config + cli; must follow how ini/json readers and argparse wiring work"
+}

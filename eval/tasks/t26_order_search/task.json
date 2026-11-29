@@ -1,0 +1,6 @@
+{
+  "id": "t26_order_search",
+  "prompt": "Add order search.\n1. In minishop/textutils.py add `parse_query(text)` returning a tuple `(filters, terms)`. The text is split on whitespace; a token of the form `key:value` (key made of letters, digits and underscores and not starting with a digit; value non-empty; split at the FIRST colon) is a filter stored as `filters[key.lower()] = value` (value unchanged, later duplicates win); every other token (including ones like `k:` or `:x`) is appended unchanged to `terms`. `parse_query('')` is `({}, [])`.\n2. In minishop/orders.py add `OrderService.search(self, query)` returning the matching orders in creation order. Supported filter keys: `status`, `customer` (the customer id) and `region`, each compared case-insensitively and exactly. Any other filter key raises ValidationError. Every term must be contained, case-insensitively, in the text made of the order id, its notes, and the sku and name of its lines (a term matches if it is found in any of these). An empty query returns all orders.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "feature",
+  "pressure": "spans textutils + orders; query semantics (filters vs terms, case rules) given precisely"
+}

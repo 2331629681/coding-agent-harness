@@ -1,0 +1,6 @@
+{
+  "id": "t27_rename_tax_methods",
+  "prompt": "Refactor the tax API naming. In minishop/tax.py rename `TaxCalculator.tax_on_amount` to `tax_exclusive` and `TaxCalculator.tax_included_in` to `tax_inclusive` (same arguments, same results). Keep the old names as thin deprecated aliases that still return the same values but emit a `DeprecationWarning` (use `warnings.warn(..., DeprecationWarning, stacklevel=2)`). All internal callers and existing tests must be switched to the new names so that normal use of the library (line_tax, order_tax, order_tax_on_total, apply_to_lines, grand_total) emits no DeprecationWarning, and no code or test outside the alias definitions may reference the old names any more.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "refactor",
+  "pressure": "rename must be applied consistently across module internals and tests while old names keep working"
+}

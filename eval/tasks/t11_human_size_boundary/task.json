@@ -1,0 +1,6 @@
+{
+  "id": "t11_human_size_boundary",
+  "prompt": "The log viewer shows files of exactly 1 KB as '1024 B' and files of exactly 1 MB as '1024.0 KB'. Sizes of exactly 1024 of a unit must be shown in the next unit ('1.0 KB', '1.0 MB', '1.0 GB'), while 1023 bytes stays '1023 B'. Fix the helper.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; unit boundary in text helper"
+}

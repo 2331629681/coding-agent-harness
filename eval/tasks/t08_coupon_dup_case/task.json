@@ -1,0 +1,6 @@
+{
+  "id": "t08_coupon_dup_case",
+  "prompt": "A customer typed the same coupon twice, once as 'welcome10' and once as 'WELCOME10', and got the discount applied twice (and the coupon's usage counter went up by two). Coupon codes are case-insensitive everywhere else, and a duplicate in one request must be ignored with a warning that contains the word 'duplicate' and the coupon redeemed only once. Fix it.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; key normalisation in coupon handling"
+}

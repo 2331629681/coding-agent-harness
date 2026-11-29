@@ -1,0 +1,6 @@
+{
+  "id": "t14_nan_price_crash",
+  "prompt": "Running `python -m minishop.cli import-products data/products_feed.csv` crashes with a traceback instead of printing the import summary. The feed comes from a supplier and has a few thousand rows, so reading it row by row is not practical. Find out what in the data triggers the crash and fix the code so the importer never crashes on bad prices: bad rows must be reported as row errors (like other invalid rows) and all valid rows imported. Money parsing in general should reject non-finite values (NaN, Infinity) with ValidationError.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "diagnosis",
+  "pressure": "350KB, 5000-row product feed; only a few rows trigger the crash and a different few are merely invalid"
+}

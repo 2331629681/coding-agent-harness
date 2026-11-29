@@ -1,0 +1,6 @@
+{
+  "id": "t13_log_region_case",
+  "prompt": "Finance noticed that some orders from the west and east coast were charged no sales tax and no shipping since yesterday's deploy. The application log for the day is in logs/app.log (several thousand lines, mostly noise). Use it to work out what is going wrong and fix the code. Requirements: orders must be created with a canonical upper-case region code (stored in order.region) even if the caller passes it in lower or mixed case or with surrounding spaces (e.g. ' wa'), tax and shipping must then be computed normally for that region, and a region that is genuinely unknown (e.g. 'ZZ') must make create_order raise ValidationError without reserving any stock instead of silently charging zero.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "diagnosis",
+  "pressure": "5000-line (~500KB) application log; the relevant WARN lines are a handful among noise"
+}

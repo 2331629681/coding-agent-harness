@@ -1,0 +1,6 @@
+{
+  "id": "t04_engine_shared_discounts",
+  "prompt": "In our test runs we noticed that after one PricingEngine instance gets an extra discount via add_discount(), other PricingEngine instances created later (without any discounts) also apply that discount. Engines must never share discount lists with each other or mutate a list passed in by the caller. Find and fix the cause.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; mutable default argument"
+}

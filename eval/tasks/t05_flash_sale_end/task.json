@@ -1,0 +1,6 @@
+{
+  "id": "t05_flash_sale_end",
+  "prompt": "Support says the 'FLASH' sale is still being applied to orders placed at exactly the minute the sale is advertised to end (e.g. a sale running 09:00 to 17:00 still discounts an order timestamped 17:00:00). A flash sale must be active from its start (inclusive) up to but not including its end. Fix it.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; half-open time window"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "t18_legacy_date_format",
+  "prompt": "Finance says that when importing data/orders_legacy.csv the importer drops a few hundred lines with 'unrecognised datetime', and the order count in the report is therefore too low. The file is large and comes from an old system. Find out which timestamp style the importer is not accepting and extend datetime parsing so those rows import; the old system writes day-first dotted dates with a time, with or without seconds, in UTC. Rows with genuinely unparseable timestamps must still be reported as errors.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "diagnosis",
+  "pressure": "~330KB orders export; ~140 orders are dropped because of one date style hidden in the rows"
+}

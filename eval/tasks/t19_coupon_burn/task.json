@@ -1,0 +1,6 @@
+{
+  "id": "t19_coupon_burn",
+  "prompt": "Marketing complains that limited-use coupons such as WELCOME5 (max 100 uses) get 'used up' within hours although only a dozen orders actually used them. logs/coupons.log is the pricing/checkout log from yesterday (thousands of lines). Work out why this happens and fix the code. Required behaviour: PricingEngine.price() must never change coupon usage counters (quotes and cart previews are free); OrderService.create_order must count each distinct coupon code it applied exactly once, only after the order has been created successfully (an order that fails, e.g. for lack of stock, must not consume any coupon). Coupon codes stay case-insensitive. Existing tests that encode the old behaviour should be updated to match.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "diagnosis",
+  "pressure": "4000-line (~380KB) checkout log; behaviour is a design bug spanning pricing, orders and existing tests"
+}

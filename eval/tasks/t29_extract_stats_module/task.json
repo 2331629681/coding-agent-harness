@@ -1,0 +1,6 @@
+{
+  "id": "t29_extract_stats_module",
+  "prompt": "Extract the generic statistics helpers from minishop/reports.py into a new module minishop/stats.py: `mean`, `median`, `percentile`, `stdev`, `moving_average`, `growth_rate`, `cumulative`, `histogram` and `top_n`. They must be defined in stats.py (not copied) and imported into reports.py so that `from minishop.reports import median` and the other old import paths keep working and refer to the very same function objects. stats.py must not import from reports.py. Behaviour of every function stays exactly the same.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "refactor",
+  "pressure": "must move ~100 lines of helpers out of a 600-line module and keep every import path working"
+}

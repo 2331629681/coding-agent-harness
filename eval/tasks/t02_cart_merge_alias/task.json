@@ -1,0 +1,6 @@
+{
+  "id": "t02_cart_merge_alias",
+  "prompt": "Users report that after a guest cart is merged into their logged-in cart, changing quantities in the merged cart also changes the guest cart object that the session still holds. After the fix, merging must leave the source cart completely independent of the target cart (later changes to either cart must not affect the other).\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; aliasing bug hides in cart merge"
+}

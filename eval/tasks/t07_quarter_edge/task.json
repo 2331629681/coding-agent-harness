@@ -1,0 +1,6 @@
+{
+  "id": "t07_quarter_edge",
+  "prompt": "The quarterly revenue report lists a 'Q5' bucket for December orders, and orders from the last month of every quarter (March, June, September) are counted in the following quarter. Quarters are the usual calendar ones (Jan-Mar = 1, Apr-Jun = 2, Jul-Sep = 3, Oct-Dec = 4). Fix the bug.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; quarter boundary arithmetic used by quarterly report"
+}

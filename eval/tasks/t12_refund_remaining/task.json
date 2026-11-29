@@ -1,0 +1,6 @@
+{
+  "id": "t12_refund_remaining",
+  "prompt": "Support issued a partial refund of $10.00 on an order, and then tried to refund the rest using the default 'refund everything remaining' action (no amount given). It failed with 'refund exceeds order total'. Calling refund without an amount must refund exactly what has not yet been refunded, mark the order refunded once fully refunded, and a further refund must be rejected with ValidationError. Fix it.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; touches orders + models (totals) and refund bookkeeping"
+}

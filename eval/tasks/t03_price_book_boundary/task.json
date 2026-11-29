@@ -1,0 +1,6 @@
+{
+  "id": "t03_price_book_boundary",
+  "prompt": "Merchandising says that when a price change is scheduled for a given date, the old price is still shown on that very date and the new price only appears the day after. A price effective on date D must apply on D itself (and until the next scheduled change). Fix the lookup in the price book.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; boundary of time-versioned lookup"
+}

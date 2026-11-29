@@ -1,0 +1,6 @@
+{
+  "id": "t01_discount_rounding",
+  "prompt": "A customer reported that a 15% discount on a single $19.99 T-Shirt shows -$2.99 in the cart, but 15% of 19.99 is 2.9985 and the shop rounds half-up to cents everywhere, so the discount should be $3.00. Find the cause in the code and fix it. Percentage discounts must round half-up to the cent.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "bugfix",
+  "pressure": "symptom only; money helpers are used by pricing, tax, reports"
+}

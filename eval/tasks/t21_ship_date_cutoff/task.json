@@ -1,0 +1,6 @@
+{
+  "id": "t21_ship_date_cutoff",
+  "prompt": "Add shipping cut-off logic.\n1. In minishop/dates.py add `next_business_day(d, holidays=())`: the first business day strictly after date `d`, skipping Saturdays, Sundays and any date in `holidays`.\n2. In minishop/shipping.py add to ShippingCalculator the method `ship_date_for(self, order_time, cutoff_hour=14, holidays=())` taking a datetime and returning the date the order ships: the order's own date if that date is a business day (not a weekend, not in holidays) and `order_time.hour < cutoff_hour`; otherwise `next_business_day` of the order's date.\n3. Add `estimate_delivery_for_order(self, order_time, region, method='standard', cutoff_hour=14, holidays=())` returning `estimate_delivery(...)` computed from the ship date above (same holidays).\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "feature",
+  "pressure": "spans dates + shipping; must understand business-day helpers and delivery estimates"
+}

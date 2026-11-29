@@ -1,0 +1,6 @@
+{
+  "id": "t28_dedupe_csv_writers",
+  "prompt": "The CSV writing code is duplicated in four places (csv_io.export_products, csv_io.export_orders, reports.daily_csv, reports.orders_csv). Refactor: add `rows_to_csv(header, rows)` to minishop/csv_io.py, returning CSV text (header row first, then every row, LF line endings, standard csv quoting) and make all four functions use it. After the refactor `csv.writer` must be used only inside `rows_to_csv` (nowhere else in the minishop package), and the output of the four existing functions must stay byte-for-byte the same as before.\n\nYou may run the existing test suite with `python -m pytest -q` from the repository root.",
+  "category": "refactor",
+  "pressure": "four near-duplicate CSV writers across csv_io and reports must be unified without changing output"
+}
